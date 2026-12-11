@@ -18,6 +18,7 @@ class Perceptron:
 
     def run(self, x: list[float]):
         """Run the perceptron. x is a python list with the input values."""
+        # x has weights for both inputs and the bias
         x_sum = np.dot(np.append(x, self.bias), self.weights)
         return self.sigmoid(x_sum)
     
@@ -31,10 +32,15 @@ class Perceptron:
 # code tests
 
 neuron: Perceptron = Perceptron(inputs=2)
-neuron.set_weights([10, 10,-15]) #AND
+# [linearly separable logic gates:]
+# neuron.set_weights([10, 10, -15]) #AND
+# neuron.set_weights([10, 10, -5]) #OR
+# neuron.set_weights([-10, -10, 15]) #NAND
+neuron.set_weights([-10, -10, 5]) #NOR
 
 print("Gate:")
 print("0 0 = {0:.10f}".format(neuron.run([0,0])))
 print("0 1 = {0:.10f}".format(neuron.run([0,1])))
 print("1 0 = {0:.10f}".format(neuron.run([1,0])))
 print("1 1 = {0:.10f}".format(neuron.run([1,1])))
+
